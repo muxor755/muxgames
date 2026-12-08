@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="theme-color" content="#0a2217">
+	<title>La Loba — Sala de Mesas (Prueba Web Gratuita)</title>
+	<link rel="stylesheet" href="./styles.css">
+	<script src="./app.js" defer></script>
+</head>
+<body>
+	<div class="table-felt">
+		<main class="portal-shell">
+			<header class="hero-card">
+				<span class="badge">Versión Web Gratuita · Single Player · Sin instalación</span>
+				<h1>La Loba — Sala de Mesas</h1>
+				<p class="subtitle">
+					Probá partidas rápidas contra bots directo desde tu navegador en PC o celular, sin descargar ni instalar nada.
+				</p>
+
+				<div class="cta-row">
+					<a id="play-btn" class="btn btn-primary" href="./play/">Jugar ahora</a>
+					<button id="fullscreen-btn" class="btn btn-secondary" type="button">Pantalla completa</button>
+				</div>
+				<p id="fullscreen-hint" class="status-hint" aria-live="polite" hidden></p>
+			</header>
+
+			<section id="orientation-banner" class="orientation-card" aria-live="polite">
+				<span class="orientation-icon" aria-hidden="true">📱↔</span>
+				<div>
+					<strong id="orientation-title">Recomendación para celular</strong>
+					<p id="orientation-text">Girá tu teléfono a posición horizontal (landscape) para ver toda la mesa (1280×720) con comodidad.</p>
+				</div>
+			</section>
+
+			<section class="grid-section" aria-label="Información de prueba">
+				<article class="info-card">
+					<h2>6 modos incluidos (Single Player)</h2>
+					<ul class="games-list">
+						<li>La Loba</li>
+						<li>Chinchón</li>
+						<li>El 9</li>
+						<li>Escoba de 15</li>
+						<li>Scratch</li>
+						<li>Truco Argentino</li>
+					</ul>
+					<p class="card-note">
+						Entrá, elegí tu mesa y jugá al instante contra la IA para probar reglas, ritmo y cartas.
+					</p>
+				</article>
+
+				<article class="info-card">
+					<h2>Cómo probar en iPhone</h2>
+					<ol class="steps-list">
+						<li>Abrí este enlace directo en <strong>Safari</strong> (no requiere instalación).</li>
+						<li>Girá el iPhone a <strong>posición horizontal</strong> antes o después de tocar <em>Jugar ahora</em>.</li>
+						<li>Esperá unos segundos la carga inicial del motor (<code>.wasm</code> / <code>.pck</code>); luego queda en caché.</li>
+					</ol>
+				</article>
+			</section>
+
+			<footer class="portal-footer">
+				MuxGames · Edición de prueba web gratuita (Single Player)
+			</footer>
+		</main>
+	</div>
+</body>
+</html>
