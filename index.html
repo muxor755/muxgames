@@ -4,7 +4,7 @@
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 	<meta name="theme-color" content="#0a2217">
-	<title>La Loba — Sala de Mesas (Prueba Web Gratuita)</title>
+	<title>MuxGames — Sala de Juegos (Prueba Web Gratuita)</title>
 	<link rel="stylesheet" href="./styles.css">
 	<script src="./app.js" defer></script>
 </head>
@@ -13,7 +13,8 @@
 		<main class="portal-shell">
 			<header class="hero-card">
 				<span class="badge">Versión Web Gratuita · Single Player · Sin instalación</span>
-				<h1>La Loba — Sala de Mesas</h1>
+				<h1>MuxGames — Sala de Juegos</h1>
+				<p class="hero-tagline">Juego de cartas</p>
 				<p class="subtitle">
 					Probá partidas rápidas contra bots directo desde tu navegador en PC o celular, sin descargar ni instalar nada.
 				</p>
@@ -21,7 +22,9 @@
 				<div class="cta-row">
 					<a id="play-btn" class="btn btn-primary" href="./play/">Jugar ahora</a>
 					<button id="fullscreen-btn" class="btn btn-secondary" type="button">Pantalla completa</button>
+					<button id="feedback-btn" class="btn btn-secondary" type="button">Feedback</button>
 				</div>
+				<p class="feedback-note">¿Encontraste un fallo o tenés una sugerencia? Usá <strong>Feedback</strong> para contarnos.</p>
 				<p id="fullscreen-hint" class="status-hint" aria-live="polite" hidden></p>
 			</header>
 
@@ -54,8 +57,20 @@
 					<ol class="steps-list">
 						<li>Abrí este enlace directo en <strong>Safari</strong> (no requiere instalación).</li>
 						<li>Girá el iPhone a <strong>posición horizontal</strong> antes o después de tocar <em>Jugar ahora</em>.</li>
-						<li>Esperá unos segundos la carga inicial del motor (<code>.wasm</code> / <code>.pck</code>); luego queda en caché.</li>
+						<li>Esperá unos segundos la carga inicial del juego.</li>
 					</ol>
+				</article>
+
+				<article class="info-card apk-card">
+					<div class="apk-copy">
+						<h2>¿Usás Android? Probá la APK</h2>
+						<p class="card-note">
+							Instalá la aplicación oficial en tu celular para jugar <strong>sin conexión a internet</strong> (a diferencia de la versión web) y disfrutar de un rendimiento más fluido.
+						</p>
+					</div>
+					<div class="apk-action">
+						<a id="apk-download-btn" class="btn btn-primary" href="https://github.com/muxor755/la-loba-releases/releases/latest" target="_blank" rel="noopener">Descargar APK</a>
+					</div>
 				</article>
 			</section>
 
@@ -63,6 +78,49 @@
 				MuxGames · Edición de prueba web gratuita (Single Player)
 			</footer>
 		</main>
+	</div>
+
+	<div id="feedback-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="fb-modal-title" hidden>
+		<div class="modal-card">
+			<div class="modal-header">
+				<h2 id="fb-modal-title">Enviar Feedback</h2>
+				<button id="fb-close-btn" class="modal-close-btn" type="button" aria-label="Cerrar ventana">×</button>
+			</div>
+
+			<form id="feedback-form" class="fb-form" novalidate>
+				<div class="form-row">
+					<div class="form-group">
+						<label for="fb-category">Categoría</label>
+						<select id="fb-category" class="form-input">
+							<option value="Fallo / Bug">Fallo / Bug</option>
+							<option value="Reglas">Reglas</option>
+							<option value="Sugerencia">Sugerencia</option>
+							<option value="Otro">Otro</option>
+						</select>
+					</div>
+
+					<div class="form-group">
+						<label for="fb-player">Nombre (opcional)</label>
+						<input id="fb-player" class="form-input" type="text" maxlength="32" placeholder="Jugador">
+					</div>
+				</div>
+
+				<div class="form-group">
+					<div class="label-row">
+						<label for="fb-message">Mensaje</label>
+						<span id="fb-counter" class="char-counter">0 / 500</span>
+					</div>
+					<textarea id="fb-message" class="form-input fb-textarea" maxlength="500" rows="5" placeholder="Contanos qué pasó o qué sugerís..." required></textarea>
+				</div>
+
+				<p id="fb-status" class="fb-status" aria-live="polite"></p>
+
+				<div class="modal-actions">
+					<button id="fb-submit-btn" class="btn btn-primary" type="submit">Enviar</button>
+					<button id="fb-cancel-btn" class="btn btn-secondary" type="button">Cerrar</button>
+				</div>
+			</form>
+		</div>
 	</div>
 </body>
 </html>
