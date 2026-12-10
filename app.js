@@ -1,8 +1,5 @@
 // Cambiá esta constante si alojás el build web de Godot en otra ruta o subcarpeta.
 const GAME_PLAY_URL = "./play/";
-const RELEASES_API_URL = "https://api.github.com/repos/muxor755/la-loba-releases/releases/latest";
-const RELEASES_LIST_API_URL = "https://api.github.com/repos/muxor755/la-loba-releases/releases?per_page=5";
-const RELEASES_FALLBACK_URL = "https://github.com/muxor755/la-loba-releases/releases/latest/download/LaLoba.apk";
 const FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdyZw5J2zeke4hd7R4fKr62NdQS_F41BXMTpbSTJPDgHmNshFcx3fP8QajkqknPcNp/exec";
 const MAX_FEEDBACK_CHARS = 500;
 const FEEDBACK_COOLDOWN_MS = 30000;
@@ -14,7 +11,6 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 	const orientationBanner = document.getElementById("orientation-banner");
 	const orientationTitle = document.getElementById("orientation-title");
 	const orientationText = document.getElementById("orientation-text");
-	const apkDownloadBtn = document.getElementById("apk-download-btn");
 
 	const feedbackBtn = document.getElementById("feedback-btn");
 	const feedbackModal = document.getElementById("feedback-modal");
@@ -28,7 +24,7 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 	const fbStatus = document.getElementById("fb-status");
 	const fbSubmitBtn = document.getElementById("fb-submit-btn");
 
-	let detectedVersion = "Web Portal";
+	let detectedVersion = "1.9";
 	let isSendingFeedback = false;
 	let lastSentAt = 0;
 
@@ -151,77 +147,7 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 		return "Web (" + os + " / " + browser + ")";
 	}
 
-	function findApkAsset(releaseObj) {
-		if (!releaseObj || !Array.isArray(releaseObj.assets)) {
-			return null;
-		}
-		return releaseObj.assets.find(function (a) {
-			return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk") && a.browser_download_url;
-		}) || null;
-	}
 
-	async function loadLatestReleaseApk() {
-		if (apkDownloadBtn) {
-			apkDownloadBtn.setAttribute("href", RELEASES_FALLBACK_URL);
-			apkDownloadBtn.setAttribute("download", "LaLoba.apk");
-		}
-		try {
-			let selectedRelease = null;
-			let apkAsset = null;
-
-			const res = await fetch(RELEASES_API_URL, {
-				headers: { Accept: "application/vnd.github+json" },
-			});
-			if (res.ok) {
-				const latestData = await res.json();
-				const found = findApkAsset(latestData);
-				if (found) {
-					selectedRelease = latestData;
-					apkAsset = found;
-				}
-			}
-
-			if (!apkAsset) {
-				const listRes = await fetch(RELEASES_LIST_API_URL, {
-					headers: { Accept: "application/vnd.github+json" },
-				});
-				if (listRes.ok) {
-					const listData = await listRes.json();
-					if (Array.isArray(listData)) {
-						for (let i = 0; i < listData.length; i++) {
-							const rel = listData[i];
-							if (!rel || rel.draft) {
-								continue;
-							}
-							const found = findApkAsset(rel);
-							if (found) {
-								selectedRelease = rel;
-								apkAsset = found;
-								break;
-							}
-						}
-					}
-				}
-			}
-
-			if (selectedRelease && apkAsset) {
-				const rawTag = String(selectedRelease.tag_name || "").trim();
-				if (rawTag) {
-					detectedVersion = rawTag;
-				}
-				if (apkDownloadBtn) {
-					const verLabel = rawTag ? (rawTag.startsWith("v") ? rawTag : "v" + rawTag) : "";
-					apkDownloadBtn.textContent = verLabel ? "Descargar APK (" + verLabel + ")" : "Descargar APK";
-					apkDownloadBtn.setAttribute("href", apkAsset.browser_download_url);
-					apkDownloadBtn.setAttribute("download", apkAsset.name);
-				}
-			}
-		} catch (_err) {
-			// Mantiene el enlace directo de respaldo RELEASES_FALLBACK_URL.
-		}
-	}
-
-	loadLatestReleaseApk();
 
 	function updateCounter() {
 		if (!fbMessage || !fbCounter) {
