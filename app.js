@@ -151,33 +151,73 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 		return "Web (" + os + " / " + browser + ")";
 	}
 
+	function findApkAsset(releaseObj) {
+		if (!releaseObj || !Array.isArray(releaseObj.assets)) {
+			return null;
+		}
+		return releaseObj.assets.find(function (a) {
+			return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk") && a.browser_download_url;
+		}) || null;
+	}
+
 	async function loadLatestReleaseApk() {
 		if (apkDownloadBtn) {
 			apkDownloadBtn.setAttribute("href", RELEASES_FALLBACK_URL);
+			apkDownloadBtn.setAttribute("download", "LaLoba.apk");
 		}
 		try {
+			let selectedRelease = null;
+			let apkAsset = null;
+
 			const res = await fetch(RELEASES_API_URL, {
 				headers: { Accept: "application/vnd.github+json" },
 			});
-			if (!res.ok) {
-				return;
+			if (res.ok) {
+				const latestData = await res.json();
+				const found = findApkAsset(latestData);
+				if (found) {
+					selectedRelease = latestData;
+					apkAsset = found;
+				}
 			}
-			const data = await res.json();
-			const rawTag = String(data.tag_name || "").trim();
-			if (rawTag) {
-				detectedVersion = rawTag;
+
+			if (!apkAsset) {
+				const listRes = await fetch(RELEASES_LIST_API_URL, {
+					headers: { Accept: "application/vnd.github+json" },
+				});
+				if (listRes.ok) {
+					const listData = await listRes.json();
+					if (Array.isArray(listData)) {
+						for (let i = 0; i < listData.length; i++) {
+							const rel = listData[i];
+							if (!rel || rel.draft) {
+								continue;
+							}
+							const found = findApkAsset(rel);
+							if (found) {
+								selectedRelease = rel;
+								apkAsset = found;
+								break;
+							}
+						}
+					}
+				}
 			}
-			const assets = Array.isArray(data.assets) ? data.assets : [];
-			const apkAsset = assets.find(function (a) {
-				return a && typeof a.name === "string" && a.name.toLowerCase().endsWith(".apk") && a.browser_download_url;
-			});
-			if (apkDownloadBtn && apkAsset) {
-				const verLabel = rawTag ? (rawTag.startsWith("v") ? rawTag : "v" + rawTag) : "";
-				apkDownloadBtn.textContent = verLabel ? "Descargar APK (" + verLabel + ")" : "Descargar APK";
-				apkDownloadBtn.setAttribute("href", apkAsset.browser_download_url);
+
+			if (selectedRelease && apkAsset) {
+				const rawTag = String(selectedRelease.tag_name || "").trim();
+				if (rawTag) {
+					detectedVersion = rawTag;
+				}
+				if (apkDownloadBtn) {
+					const verLabel = rawTag ? (rawTag.startsWith("v") ? rawTag : "v" + rawTag) : "";
+					apkDownloadBtn.textContent = verLabel ? "Descargar APK (" + verLabel + ")" : "Descargar APK";
+					apkDownloadBtn.setAttribute("href", apkAsset.browser_download_url);
+					apkDownloadBtn.setAttribute("download", apkAsset.name);
+				}
 			}
 		} catch (_err) {
-			// Mantiene el enlace de respaldo a releases/latest.
+			// Mantiene el enlace directo de respaldo RELEASES_FALLBACK_URL.
 		}
 	}
 
