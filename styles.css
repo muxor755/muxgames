@@ -287,6 +287,52 @@ h1 {
 	flex-shrink: 0;
 }
 
+.support-card {
+	padding: 18px 22px;
+	text-align: center;
+	background: rgba(5, 19, 13, 0.70);
+	border: 1px solid rgba(240, 201, 84, 0.28);
+	border-radius: 16px;
+	box-shadow: 0 10px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.support-card h2 {
+	margin: 0 0 8px;
+	font-size: 1rem;
+	color: #e6d598;
+	font-weight: 700;
+}
+
+.support-text {
+	margin: 0 auto 14px;
+	max-width: 64ch;
+	color: var(--text-muted);
+	font-size: 0.88rem;
+	line-height: 1.5;
+}
+
+.support-actions {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 10px;
+}
+
+.btn-support {
+	min-height: 44px;
+	padding: 10px 18px;
+	font-size: 0.92rem;
+	font-weight: 600;
+	background: rgba(13, 38, 46, 0.85);
+	color: var(--text-main);
+	border: 1px solid rgba(240, 201, 84, 0.34);
+}
+
+.btn-support:hover {
+	background: var(--teal-hover);
+	border-color: var(--gold);
+}
+
 .modal-backdrop[hidden] {
 	display: none;
 }
@@ -451,6 +497,14 @@ h1 {
 	.apk-card {
 		flex-direction: column;
 		align-items: stretch;
+	}
+
+	.support-card {
+		padding: 16px;
+	}
+
+	.support-actions {
+		flex-direction: column;
 	}
 
 	.form-row {
