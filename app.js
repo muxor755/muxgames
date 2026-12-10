@@ -1,7 +1,8 @@
 // Cambiá esta constante si alojás el build web de Godot en otra ruta o subcarpeta.
 const GAME_PLAY_URL = "./play/";
 const RELEASES_API_URL = "https://api.github.com/repos/muxor755/la-loba-releases/releases/latest";
-const RELEASES_FALLBACK_URL = "https://github.com/muxor755/la-loba-releases/releases/latest";
+const RELEASES_LIST_API_URL = "https://api.github.com/repos/muxor755/la-loba-releases/releases?per_page=5";
+const RELEASES_FALLBACK_URL = "https://github.com/muxor755/la-loba-releases/releases/latest/download/LaLoba.apk";
 const FEEDBACK_ENDPOINT = "https://script.google.com/macros/s/AKfycbzdyZw5J2zeke4hd7R4fKr62NdQS_F41BXMTpbSTJPDgHmNshFcx3fP8QajkqknPcNp/exec";
 const MAX_FEEDBACK_CHARS = 500;
 const FEEDBACK_COOLDOWN_MS = 30000;
