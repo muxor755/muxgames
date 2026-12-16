@@ -29,6 +29,7 @@
 					<a id="play-btn" class="btn btn-primary" href="./play/">Jugar ahora</a>
 					<button id="fullscreen-btn" class="btn btn-secondary" type="button">Pantalla completa</button>
 					<button id="feedback-btn" class="btn btn-secondary" type="button">Feedback</button>
+					<button id="changelog-btn" class="btn btn-secondary" type="button">Historial de actualizaciones</button>
 				</div>
 				<p class="feedback-note">¿Encontraste un fallo o tenés una sugerencia? Usá <strong>Feedback</strong> para contarnos.</p>
 				<p id="fullscreen-hint" class="status-hint" aria-live="polite" hidden></p>
@@ -137,6 +138,104 @@
 					<button id="fb-cancel-btn" class="btn btn-secondary" type="button">Cerrar</button>
 				</div>
 			</form>
+		</div>
+	</div>
+
+	<div id="changelog-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="changelog-modal-title" hidden>
+		<div class="modal-card changelog-modal-card">
+			<div class="modal-header">
+				<h2 id="changelog-modal-title">Historial de actualizaciones</h2>
+				<button id="changelog-close-btn" class="modal-close-btn" type="button" aria-label="Cerrar ventana">×</button>
+			</div>
+
+			<div class="changelog-body">
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v2.1</h3>
+						<span class="changelog-tag is-latest">Actual · APK</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>Sistema de parches .pck blindado y aviso de APK:</strong> carga anticipada de parches antes de iniciar scripts del juego, almacenamiento versionado y aviso opcional en 1 toque cuando salga una nueva APK.</li>
+						<li><strong>Modo Historia habilitado para todos:</strong> acceso abierto con <strong>30 niveles por juego</strong> (180 en total) y <strong>30 eventos diarios rotativos</strong> cada 24 hs (100% offline, 1v1 en Moderado+, +35% Oro, 10% drop y premio al 7/7).</li>
+						<li><strong>Energía EXP y 4 Cartas Especiales acumulables:</strong> tope de 10 niveles (1000 EXP) recargable en Sala de Juegos, más <em>Comodín Dorado</em>, <em>Oro x2</em>, <em>EXP x2</em> y <em>Fragmento x2</em> en Tienda, Enciclopedia, drops y fin de partida.</li>
+						<li><strong>10 Mesas Temáticas, 21 Avatares 3D y Dado 3D MuxGames:</strong> paños e íconos propios en las 10 mesas, 20 nuevos avatares de animales + <em>Año Nuevo 2027</em> (desde el 1/1/2027) y dado 3D biselado renovado.</li>
+					</ul>
+				</article>
+
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v2.0</h3>
+						<span class="changelog-tag">Publicada · APK</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>Fix del actualizador en Android:</strong> corrección de toques en el diálogo de descarga y mensajes visibles de error en pantalla de carga.</li>
+						<li><strong>Sistema global de Feedback:</strong> ventana de reporte de fallos y sugerencias en Sala de Juegos, las 6 mesas y este Portal Web.</li>
+						<li><strong>Optimización de peso (~88% menos):</strong> compresión de texturas y filtros de exportación manteniendo nitidez.</li>
+						<li><strong>País con 40 banderas reales en Perfil, Tienda y Premio Diario estable:</strong> selector de país con bandera en cabecera, marco sincronizado sobre el avatar animado, estrellas en Tienda, estilo navideño en Premio Diario y atlas de íconos compatible con Web.</li>
+					</ul>
+				</article>
+
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v1.9</h3>
+						<span class="changelog-tag">Publicada</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>Sala de Juegos y mejoras en mesa:</strong> triángulo indicador de turno grande en bots, mazo iluminado con etiqueta <em>ROBAR</em> y efectos 2D reales al jugar.</li>
+						<li><strong>20 Avatares 3D animados y Cartas reales:</strong> 10 masculinos + 10 femeninos coleccionables en Enciclopedia/drops, y barajas española/francesa nítidas con mipmaps.</li>
+						<li><strong>Escala de HUD y Safe Area:</strong> tamaño de textos configurable (90%–130%) y márgenes seguros en celulares.</li>
+					</ul>
+				</article>
+
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v1.8</h3>
+						<span class="changelog-tag">Publicada</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>Navidad Argentina, Fin de Partida y 10 Mesas coleccionables:</strong> evento estacional con árbol de Navidad, resumen animado con 1–3 estrellas y drops de fragmentos.</li>
+						<li><strong>Arrastre físico de cartas e Inventario/Enciclopedia:</strong> vuelos 2.5D unificados en los 6 modos, Índice Jumbo legible, 4 colores opcional en mazo francés y Dado 3D inicial configurable.</li>
+						<li><strong>Fixes de reglas y controles:</strong> desempate automático y regla exacta de 8.5 en El 9, carta <em>NUEVA</em> en Chinchón y limpieza de bloqueo táctil en arrastre.</li>
+					</ul>
+				</article>
+
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v1.7</h3>
+						<span class="changelog-tag">Publicada</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>Buscador de actualizaciones y mejoras en Scratch:</strong> cascada visual en huecos personales, cartas ampliadas, Ases automáticos, salida gratuita con confirmación y ritmo pausado de bots.</li>
+					</ul>
+				</article>
+
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v1.6</h3>
+						<span class="changelog-tag">Publicada</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>5 nuevos modos de juego completos:</strong> <em>Truco Argentino</em> (1v1, 15/30 pts, Con Flor), <em>Scratch</em>, <em>Escoba de 15</em> (5 variantes), <em>El 9</em> y <em>Chinchón</em>, cada uno con IA dedicada, Reglas y Tutorial.</li>
+					</ul>
+				</article>
+
+				<article class="changelog-entry">
+					<div class="changelog-ver-row">
+						<h3>v1.5 – v1.2</h3>
+						<span class="changelog-tag">Historial base</span>
+					</div>
+					<ul class="changelog-list">
+						<li><strong>v1.5:</strong> progresión de EXP en Moderado+, barra superior unificada y botón de Novedades dentro del juego.</li>
+						<li><strong>v1.4:</strong> tríos congelados, salto de comodín libre al otro extremo, reenganche proporcional (~30%) y fix de zoom de jugada en celulares.</li>
+						<li><strong>v1.3:</strong> jugada <em>Sopar</em>, comodín móvil en escaleras, costo de entrada por dificultad, botón Salir y cierre con botón Atrás de Android.</li>
+						<li><strong>v1.2:</strong> Tutorial interactivo gratis, Tienda Beta (+50 Oro cada 60 min), controles táctiles directos y cuadros de bots renovados.</li>
+					</ul>
+				</article>
+			</div>
+
+			<div class="modal-actions">
+				<button id="changelog-done-btn" class="btn btn-secondary" type="button">Cerrar</button>
+			</div>
 		</div>
 	</div>
 </body>

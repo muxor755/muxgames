@@ -551,6 +551,76 @@ h1 {
 	cursor: not-allowed;
 }
 
+.changelog-modal-card {
+	max-width: 680px;
+	max-height: 84dvh;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.changelog-body {
+	overflow-y: auto;
+	padding-right: 4px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	flex: 1 1 auto;
+}
+
+.changelog-entry {
+	background: rgba(13, 38, 46, 0.56);
+	border: 1px solid rgba(240, 201, 84, 0.24);
+	border-left: 3px solid var(--gold);
+	border-radius: 10px;
+	padding: 12px 14px;
+}
+
+.changelog-ver-row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	margin-bottom: 6px;
+}
+
+.changelog-ver-row h3 {
+	margin: 0;
+	font-size: 1.02rem;
+	color: var(--gold);
+}
+
+.changelog-tag {
+	display: inline-block;
+	padding: 2px 9px;
+	border-radius: 999px;
+	font-size: 0.74rem;
+	font-weight: 700;
+	background: rgba(240, 201, 84, 0.14);
+	border: 1px solid rgba(240, 201, 84, 0.36);
+	color: var(--gold);
+}
+
+.changelog-tag.is-latest {
+	background: rgba(28, 117, 72, 0.62);
+	border-color: var(--gold);
+	color: #fff8dc;
+}
+
+.changelog-list {
+	margin: 0;
+	padding-left: 18px;
+	color: var(--text-muted);
+	font-size: 0.89rem;
+	line-height: 1.48;
+	display: grid;
+	gap: 5px;
+}
+
+.changelog-list strong {
+	color: var(--text-main);
+}
+
 @media (max-width: 700px) {
 	.grid-section {
 		grid-template-columns: 1fr;

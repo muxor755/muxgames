@@ -23,6 +23,10 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 	const fbCounter = document.getElementById("fb-counter");
 	const fbStatus = document.getElementById("fb-status");
 	const fbSubmitBtn = document.getElementById("fb-submit-btn");
+	const changelogBtn = document.getElementById("changelog-btn");
+	const changelogModal = document.getElementById("changelog-modal");
+	const changelogCloseBtn = document.getElementById("changelog-close-btn");
+	const changelogDoneBtn = document.getElementById("changelog-done-btn");
 
 	let detectedVersion = "2.1";
 	let isSendingFeedback = false;
@@ -205,6 +209,40 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 		document.addEventListener("keydown", function (ev) {
 			if (ev.key === "Escape" && !feedbackModal.hidden) {
 				closeFeedbackModal();
+			}
+		});
+	}
+
+	function openChangelogModal() {
+		if (changelogModal) {
+			changelogModal.hidden = false;
+		}
+	}
+
+	function closeChangelogModal() {
+		if (changelogModal) {
+			changelogModal.hidden = true;
+		}
+	}
+
+	if (changelogBtn) {
+		changelogBtn.addEventListener("click", openChangelogModal);
+	}
+	if (changelogCloseBtn) {
+		changelogCloseBtn.addEventListener("click", closeChangelogModal);
+	}
+	if (changelogDoneBtn) {
+		changelogDoneBtn.addEventListener("click", closeChangelogModal);
+	}
+	if (changelogModal) {
+		changelogModal.addEventListener("click", function (ev) {
+			if (ev.target === changelogModal) {
+				closeChangelogModal();
+			}
+		});
+		document.addEventListener("keydown", function (ev) {
+			if (ev.key === "Escape" && !changelogModal.hidden) {
+				closeChangelogModal();
 			}
 		});
 	}
