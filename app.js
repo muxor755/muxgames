@@ -24,7 +24,7 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 	const fbStatus = document.getElementById("fb-status");
 	const fbSubmitBtn = document.getElementById("fb-submit-btn");
 
-	let detectedVersion = "2.0";
+	let detectedVersion = "2.1";
 	let isSendingFeedback = false;
 	let lastSentAt = 0;
 
