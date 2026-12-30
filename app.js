@@ -28,7 +28,7 @@ const FEEDBACK_COOLDOWN_MS = 30000;
 	const changelogCloseBtn = document.getElementById("changelog-close-btn");
 	const changelogDoneBtn = document.getElementById("changelog-done-btn");
 
-	let detectedVersion = "2.1";
+	let detectedVersion = "PlayMux 1.0";
 	let isSendingFeedback = false;
 	let lastSentAt = 0;
 
